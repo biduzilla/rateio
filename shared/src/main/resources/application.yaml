@@ -1,0 +1,11 @@
+spring:
+  application:
+    name: shared
+
+jwt:
+  private-key-path: ${PRIVATE_KEY_PATH:classpath:jwt_private.pem}
+  public-key-path: ${PUBLIC_KEY_PATH:classpath:jwt_public.pem}
+  issuer: ${JWT_ISSUER:rateio-api}
+  audience: ${JWT_AUDIENCE:rateio-clients}
+  access-ttl: PT15M
+  refresh-ttl: P7D
