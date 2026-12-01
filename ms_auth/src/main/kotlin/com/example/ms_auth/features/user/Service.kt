@@ -2,7 +2,7 @@ package com.example.ms_auth.features.user
 
 import com.example.shared.exceptions.BadRequestException
 import com.example.shared.exceptions.NotFoundException
-import com.example.shared.utils.PaginationFactory
+import com.example.shared.pagination.PaginationFactory
 import jakarta.transaction.Transactional
 import org.springframework.cache.annotation.CacheEvict
 import org.springframework.cache.annotation.Cacheable

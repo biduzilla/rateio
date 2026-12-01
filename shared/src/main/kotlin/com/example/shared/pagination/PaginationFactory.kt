@@ -1,4 +1,4 @@
-package com.example.shared.utils
+package com.example.shared.pagination
 
 import com.example.shared.exceptions.BadRequestException
 import org.springframework.data.domain.PageRequest
