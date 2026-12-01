@@ -24,6 +24,12 @@ class NotFoundException(resource: String) : ApiException(
     publicMessage = "$resource not found"
 )
 
+class BadRequestException(message: String) : ApiException(
+    status = HttpStatus.BAD_REQUEST,
+    code = "bad_request",
+    publicMessage = message
+)
+
 class UnauthorizedException(message: String = "not authenticated") : ApiException(
     status = HttpStatus.UNAUTHORIZED,
     code = "unauthorized",

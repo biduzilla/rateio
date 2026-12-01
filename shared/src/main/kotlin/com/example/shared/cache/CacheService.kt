@@ -6,40 +6,50 @@ import org.springframework.data.redis.core.StringRedisTemplate
 import org.springframework.stereotype.Service
 import java.time.Duration
 
+interface CacheService {
+    fun clearCache(cacheName: String)
+    fun evict(cacheName: String, vararg keys: Any?)
+    fun put(cacheName: String, key: Any, value: Any)
+    fun get(cacheName: String, key: Any): Any?
+    fun clearAllCaches()
+    fun acquireLock(lockKey: String, lockValue: String, ttl: Duration): Boolean
+    fun releaseLock(lockKey: String, lockValue: String)
+}
+
 @Service
-class CacheService(
+class CacheServiceImpl(
     private val cacheManager: CacheManager,
     private val keyGenerator: KeyGenerator,
     private val stringRedisTemplate: StringRedisTemplate
-) {
-    fun clearCache(cacheName: String) {
+) : CacheService {
+    override fun clearCache(cacheName: String) {
         cacheManager.getCache(cacheName)?.clear()
     }
 
-    fun evict(cacheName: String, vararg keys: Any?) {
+    override fun evict(cacheName: String, vararg keys: Any?) {
         val key = (keyGenerator as CacheKeyGenerator).generateString(*keys)
         cacheManager.getCache(cacheName)?.evict(key)
     }
 
-    fun put(cacheName: String, key: Any, value: Any) {
+    override fun put(cacheName: String, key: Any, value: Any) {
         cacheManager.getCache(cacheName)?.put(key, value)
     }
 
-    fun get(cacheName: String, key: Any): Any? {
+    override fun get(cacheName: String, key: Any): Any? {
         return cacheManager.getCache(cacheName)?.get(key)
     }
 
-    fun clearAllCaches() {
+    override fun clearAllCaches() {
         cacheManager.cacheNames.forEach { cacheName ->
             cacheManager.getCache(cacheName)?.clear()
         }
     }
 
-    fun acquireLock(lockKey: String, lockValue: String, ttl: Duration = Duration.ofSeconds(30)): Boolean {
+    override fun acquireLock(lockKey: String, lockValue: String, ttl: Duration): Boolean {
         return stringRedisTemplate.opsForValue().setIfAbsent(lockKey, lockValue, ttl) ?: false
     }
 
-    fun releaseLock(lockKey: String, lockValue: String) {
+    override fun releaseLock(lockKey: String, lockValue: String) {
         val currentValue = stringRedisTemplate.opsForValue().get(lockKey)
         if (lockValue == currentValue) {
             stringRedisTemplate.delete(lockKey)

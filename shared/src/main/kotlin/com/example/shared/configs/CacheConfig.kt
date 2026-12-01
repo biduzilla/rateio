@@ -5,6 +5,7 @@ import org.springframework.beans.factory.annotation.Value
 import org.springframework.cache.CacheManager
 import org.springframework.cache.annotation.EnableCaching
 import org.springframework.cache.interceptor.KeyGenerator
+import org.springframework.cache.transaction.TransactionAwareCacheManagerProxy
 import org.springframework.context.annotation.Bean
 import org.springframework.context.annotation.Configuration
 import org.springframework.data.redis.cache.RedisCacheConfiguration
@@ -22,7 +23,7 @@ class CacheConfig(
 ) {
     @Bean
     fun cacheManager(connectionFactory: RedisConnectionFactory): CacheManager {
-        val defaulConfig = RedisCacheConfiguration.defaultCacheConfig()
+        val defaultConfig = RedisCacheConfiguration.defaultCacheConfig()
             .prefixCacheNameWith(keyPrefix)
             .entryTtl(ttl)
             .serializeValuesWith(
@@ -30,13 +31,13 @@ class CacheConfig(
             )
             .disableCachingNullValues()
 
-        return RedisCacheManager.builder(connectionFactory)
-            .cacheDefaults(defaulConfig)
+        val redisCacheManager = RedisCacheManager.builder(connectionFactory)
+            .cacheDefaults(defaultConfig)
             .build()
+
+        return TransactionAwareCacheManagerProxy(redisCacheManager)
     }
 
     @Bean("customKeyGenerator")
-    fun keyGenerator(): KeyGenerator {
-        return CacheKeyGenerator()
-    }
+    fun keyGenerator(): KeyGenerator = CacheKeyGenerator()
 }

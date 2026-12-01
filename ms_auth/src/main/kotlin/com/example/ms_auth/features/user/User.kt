@@ -37,3 +37,11 @@ class User : BaseModel(), UserDetails {
     override fun isCredentialsNonExpired(): Boolean = true
     override fun isEnabled(): Boolean = this.activated
 }
+
+fun User.toResponse(): UserResponse {
+    return UserResponse(
+        id = this.id ?: throw IllegalStateException("User ID cannot be null"),
+        email = this.email,
+        name = this.name,
+    )
+}
