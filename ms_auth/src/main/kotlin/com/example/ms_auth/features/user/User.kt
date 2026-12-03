@@ -1,5 +1,6 @@
 package com.example.ms_auth.features.user
 
+import com.example.shared.models.BaseModel
 import jakarta.persistence.*
 import org.hibernate.annotations.SQLDelete
 import org.hibernate.annotations.SQLRestriction

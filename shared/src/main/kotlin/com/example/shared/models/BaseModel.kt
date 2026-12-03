@@ -1,4 +1,4 @@
-package com.example.ms_auth.features.user
+package com.example.shared.models
 
 import jakarta.persistence.Column
 import jakarta.persistence.EntityListeners
